@@ -1,3 +1,5 @@
+using System;
+
 public sealed class WeaponInstance
 {
     public WeaponDefinitionSO Definition { get; }
@@ -9,6 +11,8 @@ public sealed class WeaponInstance
     public bool IsReady => CurrentCooldown <= 0f;
 
     public WeaponLevelData CurrentLevelData => Definition.GetLevelData(CurrentLevel);
+
+    public event Action<int> LevelChanged;
 
     public WeaponInstance(WeaponDefinitionSO definition)
     {
@@ -25,6 +29,7 @@ public sealed class WeaponInstance
         }
 
         CurrentLevel++;
+        LevelChanged?.Invoke(CurrentLevel);
         return true;
     }
 
@@ -46,6 +51,11 @@ public sealed class WeaponInstance
     public void ResetCooldown()
     {
         WeaponLevelData levelData = CurrentLevelData;
-        CurrentCooldown = levelData != null ? levelData.Cooldown : 0f;
+        ResetCooldown(levelData != null ? levelData.Cooldown : 0f);
+    }
+
+    public void ResetCooldown(float cooldown)
+    {
+        CurrentCooldown = Math.Max(0f, cooldown);
     }
 }

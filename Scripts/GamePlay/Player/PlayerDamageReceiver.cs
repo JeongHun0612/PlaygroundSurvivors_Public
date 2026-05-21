@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour, IDamageable
+public class PlayerDamageReceiver : MonoBehaviour, IDamageable
 {
     [Header("Knockback")]
     public float knockbackPower = 5f;
@@ -9,8 +9,14 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
     private Vector3 knockbackVelocity;
     private float knockbackTimer;
+    private PlayerRuntime runtime;
 
     public bool IsKnockback => knockbackTimer > 0f;
+
+    public void BindRuntime(PlayerRuntime runtime)
+    {
+        this.runtime = runtime;
+    }
 
     private void Update()
     {
@@ -86,36 +92,11 @@ public class PlayerStats : MonoBehaviour, IDamageable
         knockbackTimer = knockbackDuration;
     }
 
-    public float GetFinalDamage(float weaponDamage)
+    private bool TryGetPlayerRuntime(out PlayerRuntime playerRuntime)
     {
-        if (!TryGetPlayerRuntime(out PlayerRuntime playerRuntime))
-            return weaponDamage;
-
-        float damageMultiplier = playerRuntime.Stats.GetValue(EStatType.DamageMultiplier);
-        return weaponDamage * damageMultiplier;
-    }
-
-    public float GetFinalCooldown(float weaponCooldown)
-    {
-        if (!TryGetPlayerRuntime(out PlayerRuntime playerRuntime))
-            return weaponCooldown;
-
-        float cooldownReduction = playerRuntime.Stats.GetValue(EStatType.CooldownReduction);
-        return Mathf.Max(0.01f, weaponCooldown * Mathf.Max(0f, 1f - cooldownReduction));
-    }
-
-    public int GetFinalProjectileCount(int weaponProjectileCount)
-    {
-        if (!TryGetPlayerRuntime(out PlayerRuntime playerRuntime))
-            return weaponProjectileCount;
-
-        int projectileBonus = Mathf.RoundToInt(playerRuntime.Stats.GetValue(EStatType.ProjectileCount));
-        return weaponProjectileCount + projectileBonus;
-    }
-
-    private static bool TryGetPlayerRuntime(out PlayerRuntime playerRuntime)
-    {
-        playerRuntime = null;
+        playerRuntime = runtime;
+        if (playerRuntime != null)
+            return true;
 
         if (!RunManager.TryGetInstance(out RunManager runManager))
             return false;
