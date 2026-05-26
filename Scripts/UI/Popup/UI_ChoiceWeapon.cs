@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class UI_ChoiceSkill : UIPopup
+public class UI_ChoiceWeapon : UIPopup
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

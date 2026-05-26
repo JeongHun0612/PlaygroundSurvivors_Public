@@ -1,7 +1,7 @@
 using System;
 
 [Flags]
-public enum ESkillTag
+public enum EWeaponTag
 {
     None = 0,
 

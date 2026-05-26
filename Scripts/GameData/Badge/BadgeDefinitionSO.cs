@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(
-    fileName = "PassiveDefinition",
-    menuName = "GameData/Skill/Passive Definition")]
-public class PassiveDefinitionSO : ScriptableObject
+    fileName = "BadgeDefinition",
+    menuName = "GameData/Badge/Badge Definition")]
+public class BadgeDefinitionSO : ScriptableObject
 {
     [Header("Identity")]
-    [SerializeField] private string passiveId;
-    [SerializeField] private string passiveName;
+    [SerializeField] private string badgeId;
+    [SerializeField] private string badgeName;
     [TextArea]
     [SerializeField] private string description;
 
@@ -20,8 +20,8 @@ public class PassiveDefinitionSO : ScriptableObject
     [SerializeField] private int maxLevel = 5;
     [SerializeField] private List<StatModifierData> levelModifiers = new();
 
-    public string PassiveId => passiveId;
-    public string PassiveName => passiveName;
+    public string BadgeId => badgeId;
+    public string BadgeName => badgeName;
     public string Description => description;
 
     public Sprite Icon => icon;
@@ -34,7 +34,7 @@ public class PassiveDefinitionSO : ScriptableObject
     {
         if (level <= 0 || level > levelModifiers.Count)
         {
-            Debug.LogError($"[{name}] 잘못된 패시브 레벨 요청: {level}");
+            Debug.LogError($"[{name}] ?섎せ???⑥떆釉??덈꺼 ?붿껌: {level}");
             return null;
         }
 
