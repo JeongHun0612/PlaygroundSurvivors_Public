@@ -1,6 +1,6 @@
-public sealed class PassiveInstance
+public sealed class BadgeInstance
 {
-    public PassiveDefinitionSO Definition { get; }
+    public BadgeDefinitionSO Definition { get; }
     public int CurrentLevel { get; private set; }
 
     private readonly PlayerRuntime owner;
@@ -10,7 +10,7 @@ public sealed class PassiveInstance
 
     public StatModifierData CurrentModifierData => Definition.GetModifierData(CurrentLevel);
 
-    public PassiveInstance(PassiveDefinitionSO definition, PlayerRuntime owner)
+    public BadgeInstance(BadgeDefinitionSO definition, PlayerRuntime owner)
     {
         Definition = definition;
         this.owner = owner;
